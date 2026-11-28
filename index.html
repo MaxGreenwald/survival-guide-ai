@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A USB drive with a local assistant and an offline survival library. Plug it into a laptop. It runs with no internet.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#13261e">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta property="og:title" content="Survival Guide AI">
+  <meta property="og:description" content="A USB drive with a local assistant and an offline survival library. It runs on a laptop with no internet.">
+  <meta property="og:type" content="website">
+  <title>Survival Guide AI | Offline library on a USB drive</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="7" fill="#1e3a2f"/>
+          <circle cx="16" cy="16" r="7.25" fill="none" stroke="#f4efe4" stroke-width="1.5"/>
+          <path d="M16 7.2v2.6M16 22.2V24.8M7.2 16h2.6M22.2 16h2.6" stroke="#e6d3a8" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M16 12.2 18.2 16 16 17.2 13.8 16Z" fill="#f4efe4"/>
+        </svg>
+        <span class="brand-name">Survival Guide AI</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#library">On the drive</a>
+        <a href="#uses">Uses</a>
+        <a href="#faq">FAQ</a>
+        <a class="button button-small" href="#waitlist">Join the waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Offline when it matters</p>
+          <h1 id="hero-title">A library that still opens when the network does not.</h1>
+          <p class="lede">Survival Guide AI is a USB drive for your laptop. It carries a local assistant and a large offline survival library, and it runs with no internet.</p>
+          <div class="hero-actions">
+            <a class="button" href="#waitlist">Join the waitlist</a>
+            <a class="button button-ghost" href="#library">See what's on the drive</a>
+          </div>
+          <ul class="facts" aria-label="At a glance">
+            <li>Fully offline</li>
+            <li>Local assistant</li>
+            <li>Survival library</li>
+            <li>Runs from a laptop</li>
+          </ul>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="rig" aria-hidden="true">
+            <svg class="contours" viewBox="0 0 640 420" preserveAspectRatio="none">
+              <path d="M-20 78c90-36 160-8 230 16s140 18 220-28 150-24 230 22" fill="none" stroke="#2c4c3e" stroke-width="1.4"/>
+              <path d="M-20 122c100-32 170-2 240 18s150 16 230-30 140-18 210 24" fill="none" stroke="#2c4c3e" stroke-width="1.4"/>
+              <path d="M470-20c18 80 6 140-22 210s-8 130 28 210" fill="none" stroke="#2c4c3e" stroke-width="1.4"/>
+            </svg>
+            <p class="offline-chip">No connection needed</p>
+            <div class="rig-main">
+            <div class="laptop">
+              <div class="screen">
+                <div class="screen-inner">
+                  <p class="screen-kicker">On this drive</p>
+                  <div class="searchbar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M14.8 14.8 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>Search the library</span>
+                  </div>
+                  <div class="screen-body">
+                    <ul class="screen-list">
+                      <li>Field guide</li>
+                      <li>First aid note</li>
+                      <li>Radio chart</li>
+                    </ul>
+                    <div class="photo-check">
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M24 8c8 6 14 14 12 24-8-1-16-6-20-16 2-4 5-6 8-8z" fill="#1e3a2f"/>
+                        <path d="M24 16v18" stroke="#e6d3a8" stroke-width="1.4" stroke-linecap="round"/>
+                      </svg>
+                      <span>Photo check</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="deck"></div>
+              <div class="lip"></div>
+            </div>
+            <div class="drive">
+              <span class="drive-neck"></span>
+              <span class="drive-body">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="6" fill="none" stroke="#13261e" stroke-width="1.4"/>
+                  <path d="M12 6.5v2.2M12 15.3V17.5M6.5 12h2.2M15.3 12H17.5" stroke="#13261e" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M12 9.4 13.6 12 12 12.8 10.4 12Z" fill="#13261e"/>
+                </svg>
+              </span>
+            </div>
+            </div>
+          </div>
+          <figcaption>The laptop runs it. The drive stores it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how" class="section section-deep" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Plug it in. Open it. Look it up.</h2>
+        <p class="lede">Three steps. The useful part already lives on the drive, so a session does not depend on a signal.</p>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-index">01</span>
+            <h3>Plug the drive into a laptop</h3>
+            <p>Use a USB port on the computer you have with you. The assistant and the library for that session are stored on the drive.</p>
+          </li>
+          <li class="step">
+            <span class="step-index">02</span>
+            <h3>Open the local app</h3>
+            <p>The laptop supplies the screen, the keyboard, and the power. The included app starts on that machine and does not sign in to a cloud service.</p>
+          </li>
+          <li class="step">
+            <span class="step-index">03</span>
+            <h3>Ask, search, or check a photo</h3>
+            <p>Search the guides, ask the text model a question, or use the vision model when a picture would help you identify something. Treat model answers as a hint and check the library.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="library" class="section section-pine" aria-labelledby="library-title">
+      <div class="container">
+        <p class="eyebrow">On the drive</p>
+        <h2 id="library-title">What the drive is built to hold</h2>
+        <p class="lede">A local assistant, plus a library you can read with no connection. The exact file set is still being finished, so this list stays general.</p>
+        <ol class="library-list">
+          <li>
+            <span class="lib-num">01</span>
+            <div>
+              <h3>English Wikipedia, text only</h3>
+              <p>The written encyclopedia, without images or video. It covers the wide range of questions a general reference can answer, even when the website itself is unreachable.</p>
+            </div>
+          </li>
+          <li>
+            <span class="lib-num">02</span>
+            <div>
+              <h3>Medical encyclopedia</h3>
+              <p>A broad medical reference you can read on the laptop. Use it to look things up. It does not diagnose, prescribe, or replace a clinician.</p>
+            </div>
+          </li>
+          <li>
+            <span class="lib-num">03</span>
+            <div>
+              <h3>Survival, first aid, and repair guides</h3>
+              <p>Curated guides for practical jobs: first aid, problems at camp or in a cabin, and fixing gear you rely on.</p>
+            </div>
+          </li>
+          <li>
+            <span class="lib-num">04</span>
+            <div>
+              <h3>Ham radio reference charts</h3>
+              <p>Charts for amateur radio, stored on the drive so you are not depending on a website when you need to consult them.</p>
+            </div>
+          </li>
+          <li>
+            <span class="lib-num">05</span>
+            <div>
+              <h3>Small open-source models</h3>
+              <p>Compact text models for plain-language questions, plus a vision model to help identify something from a photo. Models can be wrong. Treat the result as a hint and check the guides.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="uses" class="section" aria-labelledby="uses-title">
+      <div class="container">
+        <p class="eyebrow">Uses</p>
+        <h2 id="uses-title">Where it earns a place in the bag</h2>
+        <p class="lede">Same drive, different days. None of these depend on a live connection once the drive is plugged into a laptop.</p>
+        <ul class="use-grid">
+          <li class="use-card">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M16 4.5v2.5M12.5 7h7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <path d="M13.2 10h5.6l2 12H11.2l2-12z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M16 13.2c.8 1.1 1.5 1.9 1.5 2.9a1.5 1.5 0 0 1-3 0c0-1 .7-1.8 1.5-2.9z" fill="currentColor"/>
+                <path d="M10 22.5h12M12 25.5h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Power outage</h3>
+            <p>The house is dark and the router is off. A laptop on battery can still open the drive, so reference material does not depend on the grid.</p>
+          </li>
+          <li class="use-card">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M5 15 16 6l11 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M9 14.5V25h14V14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M14 25v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>Off-grid cabin</h3>
+            <p>There is no broadband at the property. Repairs, first aid, and general reference stay with you, on the drive.</p>
+          </li>
+          <li class="use-card">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M6 9.5 12 12l8-3 6 2.5v13L20 22l-8 3-6-2.5v-13z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M12 12v13M20 9v13" fill="none" stroke="currentColor" stroke-width="1.75"/>
+              </svg>
+            </span>
+            <h3>Travel</h3>
+            <p>Service drops on the road, on a trail, or in another country. The library travels in a pocket of the bag.</p>
+          </li>
+          <li class="use-card">
+            <span class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <rect x="4.5" y="13" width="23" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M12.5 13v-1.2A2.3 2.3 0 0 1 14.8 9.5h2.4a2.3 2.3 0 0 1 2.3 2.3V13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <path d="M4.5 19h23" fill="none" stroke="currentColor" stroke-width="1.75"/>
+              </svg>
+            </span>
+            <h3>Disaster</h3>
+            <p>After a storm, fire, or other emergency, cell networks and websites can be unavailable. Core reference is already with you.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-deep" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <div class="faq-intro">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions worth asking first</h2>
+          <p class="lede">Straight answers about the connection, the computer, and updates. Details that are not settled yet are named as such.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does it work without internet?</summary>
+            <p>Yes. The assistant and the library are stored on the drive and run on the laptop you plug it into. Search, questions, and photo checks do not need a connection. Internet matters only later, if you choose to update the drive.</p>
+          </details>
+          <details>
+            <summary>Which computers can run it?</summary>
+            <p>It is meant for a laptop with a USB port. That laptop supplies the screen, the keyboard, and the power. Supported operating systems, and what to do if a machine has only USB-C, will be published before the waitlist opens.</p>
+          </details>
+          <details>
+            <summary>How do updates work?</summary>
+            <p>Day to day use does not need an update or a signal. When you have internet again, the plan is to refresh the library and the models from a connection you choose. The exact steps will be published with the product.</p>
+          </details>
+          <details>
+            <summary>Is the medical material medical advice?</summary>
+            <p>No. The encyclopedia and the first aid guides are reference. They can help you look something up. They are not a clinician, and they are not a substitute for emergency services or your own judgment.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="section" aria-labelledby="waitlist-title">
+      <div class="container waitlist-grid">
+        <div>
+          <p class="eyebrow">Waitlist</p>
+          <h2 id="waitlist-title">Join the waitlist</h2>
+          <p class="lede">The first version is still in progress, and orders are not open. You can try the form. It will not store what you type.</p>
+          <ul class="reassure">
+            <li>The consent box stays off until you tick it.</li>
+            <li>This test site does not send the form anywhere.</li>
+            <li>No account is created.</li>
+          </ul>
+        </div>
+
+        <!--
+          WAITLIST CONFIG
+          This form is not wired to a server.
+          The endpoint placeholder is WAITLIST_ENDPOINT at the top of js/main.js.
+          Leave that string empty until you are ready to collect addresses.
+          Read the comment there before sending anything.
+        -->
+        <div class="form-card">
+          <form id="waitlist-form" class="waitlist-form" method="post" action="#waitlist" novalidate>
+            <div class="field">
+              <label for="waitlist-name">Name <span class="optional">(optional)</span></label>
+              <input id="waitlist-name" name="name" type="text" autocomplete="name" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="waitlist-email">Email</label>
+              <input id="waitlist-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="waitlist-privacy">
+            </div>
+            <div class="consent">
+              <input id="waitlist-consent" name="consent" type="checkbox" value="yes" aria-describedby="waitlist-privacy">
+              <label for="waitlist-consent">Email me about Survival Guide AI. I can opt out later.</label>
+            </div>
+            <p id="waitlist-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="button">Join the waitlist</button>
+            <p id="waitlist-privacy" class="privacy-note">This test site does not send your details to a server or to any third party. When a real waitlist opens, the form will say so, and email will be used only for product news you opted into.</p>
+          </form>
+
+          <div id="waitlist-thanks" class="thanks" hidden tabindex="-1">
+            <h3>The waitlist opens soon</h3>
+            <p>Thanks for your interest. We did not save your email, and nothing was sent.</p>
+            <button type="button" class="button button-ghost" id="waitlist-again">Show the form again</button>
+          </div>
+
+          <noscript>
+            <p class="privacy-note">JavaScript is off, so this test form cannot show a confirmation. It still does not send your details anywhere.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Survival Guide AI</p>
+        <p>Survival Guide AI is a working name.</p>
+        <p>This is a learn-and-test site, not a product launch.</p>
+        <p>Placeholder contact: <a href="mailto:hello@example.com">hello@example.com</a></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#library">On the drive</a>
+        <a href="#uses">Uses</a>
+        <a href="#faq">FAQ</a>
+        <a href="#waitlist">Waitlist</a>
+      </nav>
+    </div>
+    <div class="container footer-base">
+      <p>No analytics or trackers on this site.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
