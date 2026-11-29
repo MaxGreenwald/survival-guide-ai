@@ -1,23 +1,3 @@
-/* ============================================================
-   WAITLIST CONFIG
-   This form does not collect data and does not call any service.
-
-   To connect an endpoint later, edit only this block:
-   1. Set WAITLIST_ENDPOINT to your own HTTPS URL.
-      Example:
-      const WAITLIST_ENDPOINT = "https://example.com/waitlist";
-   2. In deliverWaitlist(), POST { name, email, consent } as JSON.
-   3. Update the Content-Security-Policy meta tag in index.html
-      so connect-src and form-action allow that origin.
-   4. Keep the consent checkbox unticked by default.
-   5. Do not add third-party scripts, pixels, or analytics.
-
-   Leave WAITLIST_ENDPOINT as an empty string until then.
-   An empty string shows the "waitlist opens soon" message
-   and sends nothing.
-   ============================================================ */
-const WAITLIST_ENDPOINT = "";
-
 (function () {
   const header = document.querySelector(".site-header");
   const nav = document.getElementById("site-nav");
@@ -36,7 +16,7 @@ const WAITLIST_ENDPOINT = "";
   });
 
   nav.addEventListener("click", function (event) {
-    if (event.target.closest("a")) {
+    if (event.target.closest("a, .js-buy")) {
       setMenu(false);
     }
   });
@@ -58,91 +38,44 @@ const WAITLIST_ENDPOINT = "";
     }
   });
 
-  const desktopQuery = window.matchMedia("(min-width: 801px)");
+  const desktopQuery = window.matchMedia("(min-width: 961px)");
   desktopQuery.addEventListener("change", function (event) {
     if (event.matches) {
       setMenu(false);
     }
   });
 
-  const form = document.getElementById("waitlist-form");
-  const thanks = document.getElementById("waitlist-thanks");
-  const error = document.getElementById("waitlist-error");
-  const email = document.getElementById("waitlist-email");
-  const consent = document.getElementById("waitlist-consent");
-  const again = document.getElementById("waitlist-again");
+  const checkoutDialog = document.getElementById("checkout-soon");
 
-  function clearFieldState() {
-    error.hidden = true;
-    error.textContent = "";
-    email.removeAttribute("aria-invalid");
-    consent.removeAttribute("aria-invalid");
+  function readyCheckoutUrl() {
+    if (typeof CHECKOUT_URL !== "string") {
+      return "";
+    }
+    const value = CHECKOUT_URL.trim();
+    if (!value) {
+      return "";
+    }
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:") {
+        return "";
+      }
+      return url.href;
+    } catch (error) {
+      return "";
+    }
   }
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const emailValue = email.value.trim();
-    email.value = emailValue;
-    const problems = [];
-
-    if (!emailValue || email.validity.typeMismatch) {
-      problems.push(
-        emailValue
-          ? "That email address does not look complete."
-          : "Enter an email address."
-      );
-      email.setAttribute("aria-invalid", "true");
-    } else {
-      email.removeAttribute("aria-invalid");
-    }
-
-    if (!consent.checked) {
-      problems.push(
-        "Tick the box if you want email from us. It stays off until you choose it."
-      );
-      consent.setAttribute("aria-invalid", "true");
-    } else {
-      consent.removeAttribute("aria-invalid");
-    }
-
-    if (problems.length) {
-      error.textContent = problems.join(" ");
-      error.hidden = false;
-      (email.getAttribute("aria-invalid") === "true" ? email : consent).focus();
-      return;
-    }
-
-    clearFieldState();
-    deliverWaitlist({
-      name: document.getElementById("waitlist-name").value.trim(),
-      email: emailValue,
-      consent: true,
+  document.querySelectorAll(".js-buy").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const url = readyCheckoutUrl();
+      if (url) {
+        window.location.assign(url);
+        return;
+      }
+      if (checkoutDialog && typeof checkoutDialog.showModal === "function") {
+        checkoutDialog.showModal();
+      }
     });
-
-    form.hidden = true;
-    thanks.hidden = false;
-    thanks.focus();
   });
-
-  again.addEventListener("click", function () {
-    form.reset();
-    clearFieldState();
-    thanks.hidden = true;
-    form.hidden = false;
-    email.focus();
-  });
-
-  email.addEventListener("input", clearFieldState);
-  consent.addEventListener("change", clearFieldState);
-
-  function deliverWaitlist(payload) {
-    if (!WAITLIST_ENDPOINT) {
-      return;
-    }
-
-    // Endpoint is set, but sending is intentionally not implemented.
-    // Add the request here when you are ready to collect addresses.
-    void payload;
-  }
 })();

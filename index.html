@@ -36,11 +36,12 @@
       </button>
 
       <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#product">The drive</a>
         <a href="#how">How it works</a>
         <a href="#library">On the drive</a>
-        <a href="#uses">Uses</a>
+        <a href="#addons">Add-ons</a>
         <a href="#faq">FAQ</a>
-        <a class="button button-small" href="#waitlist">Join the waitlist</a>
+        <button type="button" class="button button-small js-buy">Buy</button>
       </nav>
     </div>
   </header>
@@ -52,9 +53,10 @@
           <p class="eyebrow">Offline when it matters</p>
           <h1 id="hero-title">A library that still opens when the network does not.</h1>
           <p class="lede">Survival Guide AI is a USB drive for your laptop. It carries a local assistant and a large offline survival library, and it runs with no internet.</p>
+          <p class="offer-line">256GB for $199</p>
           <div class="hero-actions">
-            <a class="button" href="#waitlist">Join the waitlist</a>
-            <a class="button button-ghost" href="#library">See what's on the drive</a>
+            <button type="button" class="button js-buy">Buy the drive</button>
+            <a class="button button-ghost" href="#product">See the drive</a>
           </div>
           <ul class="facts" aria-label="At a glance">
             <li>Fully offline</li>
@@ -120,7 +122,40 @@
       </div>
     </section>
 
-    <section id="how" class="section section-deep" aria-labelledby="how-title">
+    <section id="product" class="section section-deep" aria-labelledby="product-title">
+      <div class="container product-grid">
+        <div class="product-visual" aria-hidden="true">
+          <div class="drive">
+            <span class="drive-neck"></span>
+            <span class="drive-body">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="6" fill="none" stroke="#13261e" stroke-width="1.4"/>
+                <path d="M12 6.5v2.2M12 15.3V17.5M6.5 12h2.2M15.3 12H17.5" stroke="#13261e" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M12 9.4 13.6 12 12 12.8 10.4 12Z" fill="#13261e"/>
+              </svg>
+            </span>
+          </div>
+          <p class="product-capacity">256GB</p>
+        </div>
+        <div>
+          <p class="eyebrow">The drive</p>
+          <h2 id="product-title">Survival Guide AI, 256GB</h2>
+          <p class="price">$199</p>
+          <p class="lede">One USB drive with a local assistant and a large offline survival library. Plug it into a laptop. It runs with no internet.</p>
+          <ul class="product-specs">
+            <li>256GB</li>
+            <li>Works offline</li>
+            <li>Laptop USB</li>
+          </ul>
+          <button type="button" class="button js-buy">Buy</button>
+          <noscript>
+            <p class="checkout-fallback">Checkout coming soon. No payment page is linked yet.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section" aria-labelledby="how-title">
       <div class="container">
         <p class="eyebrow">How it works</p>
         <h2 id="how-title">Plug it in. Open it. Look it up.</h2>
@@ -244,7 +279,7 @@
       </div>
     </section>
 
-    <section id="faq" class="section section-deep" aria-labelledby="faq-title">
+    <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="container faq-wrap">
         <div class="faq-intro">
           <p class="eyebrow">FAQ</p>
@@ -258,7 +293,7 @@
           </details>
           <details>
             <summary>Which computers can run it?</summary>
-            <p>It is meant for a laptop with a USB port. That laptop supplies the screen, the keyboard, and the power. Supported operating systems, and what to do if a machine has only USB-C, will be published before the waitlist opens.</p>
+            <p>It is meant for a laptop with a USB port. That laptop supplies the screen, the keyboard, and the power. Supported operating systems, and what to do if a machine has only USB-C, will be confirmed on this page. If you do not have a working computer, see the screen kit in add-ons.</p>
           </details>
           <details>
             <summary>How do updates work?</summary>
@@ -272,55 +307,28 @@
       </div>
     </section>
 
-    <section id="waitlist" class="section" aria-labelledby="waitlist-title">
-      <div class="container waitlist-grid">
-        <div>
-          <p class="eyebrow">Waitlist</p>
-          <h2 id="waitlist-title">Join the waitlist</h2>
-          <p class="lede">The first version is still in progress, and orders are not open. You can try the form. It will not store what you type.</p>
-          <ul class="reassure">
-            <li>The consent box stays off until you tick it.</li>
-            <li>This test site does not send the form anywhere.</li>
-            <li>No account is created.</li>
-          </ul>
-        </div>
-
-        <!--
-          WAITLIST CONFIG
-          This form is not wired to a server.
-          The endpoint placeholder is WAITLIST_ENDPOINT at the top of js/main.js.
-          Leave that string empty until you are ready to collect addresses.
-          Read the comment there before sending anything.
-        -->
-        <div class="form-card">
-          <form id="waitlist-form" class="waitlist-form" method="post" action="#waitlist" novalidate>
-            <div class="field">
-              <label for="waitlist-name">Name <span class="optional">(optional)</span></label>
-              <input id="waitlist-name" name="name" type="text" autocomplete="name" maxlength="80">
-            </div>
-            <div class="field">
-              <label for="waitlist-email">Email</label>
-              <input id="waitlist-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="waitlist-privacy">
-            </div>
-            <div class="consent">
-              <input id="waitlist-consent" name="consent" type="checkbox" value="yes" aria-describedby="waitlist-privacy">
-              <label for="waitlist-consent">Email me about Survival Guide AI. I can opt out later.</label>
-            </div>
-            <p id="waitlist-error" class="form-error" role="alert" hidden></p>
-            <button type="submit" class="button">Join the waitlist</button>
-            <p id="waitlist-privacy" class="privacy-note">This test site does not send your details to a server or to any third party. When a real waitlist opens, the form will say so, and email will be used only for product news you opted into.</p>
-          </form>
-
-          <div id="waitlist-thanks" class="thanks" hidden tabindex="-1">
-            <h3>The waitlist opens soon</h3>
-            <p>Thanks for your interest. We did not save your email, and nothing was sent.</p>
-            <button type="button" class="button button-ghost" id="waitlist-again">Show the form again</button>
-          </div>
-
-          <noscript>
-            <p class="privacy-note">JavaScript is off, so this test form cannot show a confirmation. It still does not send your details anywhere.</p>
-          </noscript>
-        </div>
+    <section id="addons" class="section section-deep" aria-labelledby="addons-title">
+      <div class="container">
+        <p class="eyebrow">Add-ons</p>
+        <h2 id="addons-title">Kits for the bag</h2>
+        <p class="lede">Optional gear, marked for preorder. Prices are not set yet.</p>
+        <ul class="addon-grid">
+          <li class="addon-card">
+            <span class="preorder">Preorder</span>
+            <h3>Faraday EMP bag</h3>
+            <p>A shielded pouch for storing the drive when you want a layer against a strong electromagnetic pulse.</p>
+          </li>
+          <li class="addon-card">
+            <span class="preorder">Preorder</span>
+            <h3>Screen kit</h3>
+            <p>A screen and cables for running the drive if you do not have a working computer.</p>
+          </li>
+          <li class="addon-card">
+            <span class="preorder">Preorder</span>
+            <h3>Solar and power bank kit</h3>
+            <p>A panel and a power bank for charging a laptop when the outlets are out.</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
@@ -330,15 +338,15 @@
       <div>
         <p class="footer-brand">Survival Guide AI</p>
         <p>Survival Guide AI is a working name.</p>
-        <p>This is a learn-and-test site, not a product launch.</p>
         <p>Placeholder contact: <a href="mailto:hello@example.com">hello@example.com</a></p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="#product">The drive</a>
         <a href="#how">How it works</a>
         <a href="#library">On the drive</a>
         <a href="#uses">Uses</a>
+        <a href="#addons">Add-ons</a>
         <a href="#faq">FAQ</a>
-        <a href="#waitlist">Waitlist</a>
       </nav>
     </div>
     <div class="container footer-base">
@@ -347,6 +355,15 @@
     </div>
   </footer>
 
+  <dialog id="checkout-soon" class="checkout-dialog">
+    <h2>Checkout coming soon</h2>
+    <p>The payment page is not connected yet. You have not been charged.</p>
+    <form method="dialog">
+      <button type="submit" class="button">Close</button>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

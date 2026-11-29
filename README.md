@@ -1,8 +1,8 @@
 # Survival Guide AI
 
-Learn-and-test marketing site for a USB drive that runs a local assistant and an offline survival library. Survival Guide AI is a working name. This is not a product launch.
+Store page for a 256GB USB drive that runs a local assistant and an offline survival library. Survival Guide AI is a working name.
 
-The page is static HTML, CSS, and a small script. It does not use a framework, analytics, or a third-party form service.
+The page is static HTML, CSS, and a small script. It does not use a framework, analytics, or a card form on this site. Checkout is a Stripe Payment Link, when one is set.
 
 ## Preview locally
 
@@ -36,14 +36,15 @@ GitHub does not serve the site until Pages is switched on. An admin needs to:
 
 The workflow does not run on pull requests. It runs when `main` changes, or from **Run workflow** on the Actions tab.
 
-## Waitlist
+## Checkout
 
-The form is a preview. It does not store or send addresses.
+Buy buttons read `CHECKOUT_URL` in `js/config.js`.
 
-- The consent checkbox is unticked by default.
-- Submit shows "The waitlist opens soon" and sends nothing.
-- The place to add an endpoint later is `WAITLIST_ENDPOINT` at the top of `js/main.js`. Leave it as an empty string until you are ready.
-- When you do connect an endpoint, also update the Content-Security-Policy meta tag in `index.html` so `connect-src` and `form-action` allow that origin. Do not add third-party scripts.
+- Leave it as an empty string until the Stripe Payment Link exists. Buy then opens an on-site "Checkout coming soon" message and does not leave the page.
+- When the link is ready, set `CHECKOUT_URL` to that `https://` Payment Link. To switch Stripe accounts later, replace only that string.
+- Do not add Stripe.js or any other third-party script. The button sends the browser to the link.
+
+Add-on cards are marked Preorder and have no prices yet.
 
 The contact address in the footer, `hello@example.com`, is a placeholder. `example.com` is a reserved documentation domain.
 
@@ -64,7 +65,8 @@ There are no analytics scripts, pixels, or trackers. The content security policy
 
 - `index.html` page content
 - `css/styles.css` layout and theme
-- `js/main.js` menu, form behavior, and the waitlist endpoint placeholder
+- `js/config.js` `CHECKOUT_URL` for the Stripe Payment Link
+- `js/main.js` menu and buy button
 - `fonts/` self-hosted fonts and their license texts
 - `favicon.svg` compass mark
 - `.github/workflows/pages.yml` GitHub Pages deploy

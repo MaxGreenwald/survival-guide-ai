@@ -36,7 +36,7 @@ jobs:
           mkdir -p _site/css _site/js _site/fonts
           cp index.html favicon.svg _site/
           cp css/styles.css _site/css/styles.css
-          cp js/main.js _site/js/main.js
+          cp js/*.js _site/js/
           cp fonts/*.woff2 fonts/*.txt _site/fonts/
           touch _site/.nojekyll
 
