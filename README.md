@@ -40,8 +40,8 @@ The workflow does not run on pull requests. It runs when `main` changes, or from
 
 Buy buttons read `CHECKOUT_URL` in `js/config.js`.
 
-- Leave it as an empty string until the Stripe Payment Link exists. Buy then opens an on-site "Checkout coming soon" message and does not leave the page.
-- When the link is ready, set `CHECKOUT_URL` to that `https://` Payment Link. To switch Stripe accounts later, replace only that string.
+- `CHECKOUT_URL` is set to the live Stripe Payment Link. Buy sends the browser there.
+- To switch Stripe accounts later, replace only that string. An empty string shows "Checkout coming soon" and does not leave the page.
 - Do not add Stripe.js or any other third-party script. The button sends the browser to the link.
 
 Add-on cards are marked Preorder and have no prices yet.

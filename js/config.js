@@ -11,4 +11,4 @@
    and does not open a payment page.
    Do not add Stripe.js, pixels, or other third-party scripts.
    ============================================================ */
-const CHECKOUT_URL = "";
+const CHECKOUT_URL = "https://buy.stripe.com/6oU4gB2Rd3p87KF7cmdnW00";
